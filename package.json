@@ -1,0 +1,31 @@
+{
+  "name": "objdiff-runtime",
+  "version": "0.1.0",
+  "description": "Compare object files with objdiff-cli on Windows x64 using npx.",
+  "license": "UNLICENSED",
+  "author": "Łukasz Kucharski",
+  "type": "module",
+  "bin": {
+    "objdiff-runtime": "cli.js"
+  },
+  "files": [
+    "README.md",
+    "cli.js",
+    "modules/runtime.js",
+    "modules/process.js",
+    "modules/provider.js"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check cli.js && npm test",
+    "check:package": "node scripts/check-package.mjs",
+    "check:windows": "node scripts/windows.mjs"
+  },
+  "dependencies": {
+    "proper-lockfile": "^4.1.2"
+  },
+  "private": true
+}
