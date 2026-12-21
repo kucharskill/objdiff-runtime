@@ -7,6 +7,7 @@ import { join } from "node:path";
 export function packageFiles() {
   return [
     "package.json",
+    "LICENSE",
     "README.md",
     "cli.js",
     "modules/provider.js",
