@@ -18,14 +18,16 @@ export function packageFiles() {
 
 export function checkArchive(cwd, archive) {
   const expected = packageFiles();
-  const actual = execFileSync("tar", ["-tzf", archive], { encoding: "utf8" }).trim().split(/\r?\n/);
+  // Some Windows tar builds cannot open Unicode paths passed as arguments.
+  const input = readFileSync(archive);
+  const actual = execFileSync("tar", ["-tzf", "-"], { input, encoding: "utf8" }).trim().split(/\r?\n/);
   assert.deepEqual(
     actual.sort(),
     expected.map((file) => "package/" + file),
   );
   for (const file of expected) {
-    const content = execFileSync("tar", ["-xOzf", archive, "package/" + file]);
+    const content = execFileSync("tar", ["-xOzf", "-", "package/" + file], { input });
     assert.deepEqual(content, readFileSync(join(cwd, file)), "Unexpected contents of " + file);
   }
-  return "sha512-" + createHash("sha512").update(readFileSync(archive)).digest("base64");
+  return "sha512-" + createHash("sha512").update(input).digest("base64");
 }
